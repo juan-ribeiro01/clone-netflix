@@ -1,6 +1,6 @@
-// ==========================
+// ====================
 // MODAL
-// ==========================
+// ====================
 
 const modal = document.getElementById("modal");
 
@@ -16,9 +16,9 @@ function fecharModal() {
 
 }
 
-window.onclick = function (event) {
+window.onclick = function(event){
 
-    if (event.target == modal) {
+    if(event.target == modal){
 
         fecharModal();
 
@@ -26,36 +26,61 @@ window.onclick = function (event) {
 
 };
 
-// ==========================
+// ====================
+// HEADER AO ROLAR
+// ====================
+
+const header = document.querySelector("header");
+
+window.addEventListener("scroll",()=>{
+
+    if(window.scrollY > 100){
+
+        header.classList.add("scrolled");
+
+    }
+
+    else{
+
+        header.classList.remove("scrolled");
+
+    }
+
+});
+
+// ====================
 // BOTÃO ASSISTIR
-// ==========================
+// ====================
 
-const playButton = document.querySelector(".play");
+const playButtons = document.querySelectorAll(".play");
 
-if (playButton) {
+playButtons.forEach(button=>{
 
-    playButton.addEventListener("click", () => {
+    button.addEventListener("click",()=>{
 
         window.open(
+
             "https://www.youtube.com/watch?v=b9EkMc79ZSU",
+
             "_blank"
+
         );
 
     });
 
-}
+});
 
-// ==========================
+// ====================
 // ANIMAÇÃO DAS SEÇÕES
-// ==========================
+// ====================
 
 const sections = document.querySelectorAll(".movies");
 
-const observer = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver(entries=>{
 
-    entries.forEach((entry) => {
+    entries.forEach(entry=>{
 
-        if (entry.isIntersecting) {
+        if(entry.isIntersecting){
 
             entry.target.style.opacity = "1";
 
@@ -67,7 +92,7 @@ const observer = new IntersectionObserver((entries) => {
 
 });
 
-sections.forEach((section) => {
+sections.forEach(section=>{
 
     section.style.opacity = "0";
 
@@ -79,9 +104,41 @@ sections.forEach((section) => {
 
 });
 
-// ==========================
+// ====================
+// PESQUISA
+// ====================
+
+const search = document.getElementById("search");
+
+const movies = document.querySelectorAll(".movie");
+
+search.addEventListener("keyup",()=>{
+
+    const value = search.value.toLowerCase();
+
+    movies.forEach(movie=>{
+
+        const title = movie.innerText.toLowerCase();
+
+        if(title.includes(value)){
+
+            movie.style.display = "block";
+
+        }
+
+        else{
+
+            movie.style.display = "none";
+
+        }
+
+    });
+
+});
+
+// ====================
 // BOTÃO VOLTAR AO TOPO
-// ==========================
+// ====================
 
 const btnTop = document.createElement("button");
 
@@ -115,13 +172,15 @@ btnTop.style.zIndex = "1000";
 
 document.body.appendChild(btnTop);
 
-window.addEventListener("scroll", () => {
+window.addEventListener("scroll",()=>{
 
-    if (window.scrollY > 300) {
+    if(window.scrollY > 300){
 
         btnTop.style.display = "block";
 
-    } else {
+    }
+
+    else{
 
         btnTop.style.display = "none";
 
@@ -129,67 +188,31 @@ window.addEventListener("scroll", () => {
 
 });
 
-btnTop.addEventListener("click", () => {
+btnTop.addEventListener("click",()=>{
 
     window.scrollTo({
 
-        top: 0,
+        top:0,
 
-        behavior: "smooth"
-
-    });
-
-});
-
-// ==========================
-// PESQUISA DE FILMES
-// ==========================
-
-const search = document.getElementById("search");
-
-const movies = document.querySelectorAll(".movie");
-
-search.addEventListener("keyup", () => {
-
-    const valor = search.value.toLowerCase();
-
-    movies.forEach((movie) => {
-
-        const img = movie.querySelector("img");
-
-        const nome = img.src.toLowerCase();
-
-        if (nome.includes(valor)) {
-
-            movie.style.display = "block";
-
-        } else {
-
-            movie.style.display = "none";
-
-        }
+        behavior:"smooth"
 
     });
 
 });
 
-// ==========================
-// HOVER MAIS SUAVE
-// ==========================
+// ====================
+// EFEITO HOVER
+// ====================
 
-movies.forEach((movie) => {
+movies.forEach(movie=>{
 
-    movie.addEventListener("mouseenter", () => {
-
-        movie.style.transform = "scale(1.1)";
+    movie.addEventListener("mouseenter",()=>{
 
         movie.style.zIndex = "10";
 
     });
 
-    movie.addEventListener("mouseleave", () => {
-
-        movie.style.transform = "scale(1)";
+    movie.addEventListener("mouseleave",()=>{
 
         movie.style.zIndex = "1";
 

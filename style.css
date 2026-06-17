@@ -7,9 +7,7 @@
 }
 
 html{
-
     scroll-behavior:smooth;
-
 }
 
 body{
@@ -19,6 +17,24 @@ body{
     background:#141414;
 
     color:white;
+
+    animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
 
 }
 
@@ -46,11 +62,21 @@ header{
 
     z-index:1000;
 
+    transition:.3s;
+
 }
 
-.logo{
+header.scrolled{
+
+    background:black;
+
+}
+
+.logo a{
 
     color:#e50914;
+
+    text-decoration:none;
 
     font-size:2rem;
 
@@ -70,9 +96,9 @@ nav{
 
 nav a{
 
-    text-decoration:none;
-
     color:white;
+
+    text-decoration:none;
 
     transition:.3s;
 
@@ -94,17 +120,17 @@ nav a:hover{
 
 .search-box input{
 
-    padding:12px 40px 12px 15px;
+    background:#222;
+
+    color:white;
 
     border:none;
 
     outline:none;
 
+    padding:12px 40px 12px 15px;
+
     border-radius:5px;
-
-    background:#222;
-
-    color:white;
 
 }
 
@@ -129,9 +155,8 @@ nav a:hover{
     background:
 
     linear-gradient(
-        rgba(0,0,0,.4),
-        rgba(0,0,0,.9)
-    ),
+    rgba(0,0,0,.4),
+    rgba(0,0,0,.9)),
 
     url("img/banner.jpg");
 
@@ -163,11 +188,11 @@ nav a:hover{
 
 .banner p{
 
-    font-size:1.2rem;
-
     line-height:1.8;
 
     margin-bottom:30px;
+
+    font-size:1.2rem;
 
 }
 
@@ -215,9 +240,9 @@ button{
 
 button:hover{
 
-    opacity:.8;
-
     transform:scale(1.05);
+
+    opacity:.8;
 
 }
 /* SEÇÕES */
@@ -260,6 +285,8 @@ button:hover{
 
 .movie{
 
+    position:relative;
+
     min-width:250px;
 
     height:140px;
@@ -284,13 +311,49 @@ button:hover{
 
     object-fit:cover;
 
+    transition:.4s;
+
 }
 
 .movie:hover{
 
-    transform:scale(1.1);
+    transform:scale(1.08);
 
-    box-shadow:0 0 20px rgba(255,255,255,.3);
+    box-shadow:0 0 30px rgba(229,9,20,.8);
+
+}
+
+.movie:hover img{
+
+    transform:scale(1.15);
+
+}
+
+/* TÍTULO DO FILME */
+
+.movie-title{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    background:rgba(0,0,0,.8);
+
+    text-align:center;
+
+    padding:10px;
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+.movie:hover .movie-title{
+
+    opacity:1;
 
 }
 
